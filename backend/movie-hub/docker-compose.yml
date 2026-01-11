@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: movie_hub_db
+    environment:
+      POSTGRES_DB: movie_hub
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - watcher_pg:/var/lib/postgresql/data
+
+volumes:
+  watcher_pg:
